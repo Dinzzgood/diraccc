@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dirac Parfum — Reseller Parfum Premium & Resmi</title>
+  <meta name="description" content="Dirac Parfum — Reseller parfum premium, original & inspired. Koleksi lengkap, layanan profesional, pengiriman cepat, pemesanan via WhatsApp +62 882-0092-57589." />
+  <meta name="author" content="Dirac Parfum" />
+  <!-- Structured Data (Organization) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Dirac Parfum",
+    "url": "https://diracparfum.example.com",
+    "logo": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+62882009257589",
+      "contactType": "customer service",
+      "availableLanguage": ["Indonesian","English"]
+    },
+    "sameAs": ["https://instagram.com/diracparfum"]
+  }
+  </script>
+
+  <!-- Fonts & CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --dark:#0f1720; --accent:#cfa56a; --muted:#6b6b6b; --bg:#fbf9f7;
+      --container-max:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins',Arial,sans-serif;
+      background:var(--bg);
+      color:#111;
+      margin:0;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+    }
+    a{text-decoration:none}
+    /* Accessibility skip link */
+    .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:10px;top:10px;width:auto;height:auto;padding:8px 12px;background:#000;color:#fff;z-index:9999;border-radius:6px}
+
+    /* Topbar */
+    .topbar{background:linear-gradient(90deg, rgba(15,23,32,0.98), rgba(20,25,30,0.98));color:#fff;padding:6px 0;font-size:14px}
+    .topbar a{color:#fff;font-weight:600}
+
+    /* Header / Navbar */
+    header{background:var(--dark);position:sticky;top:0;z-index:1050;box-shadow:0 6px 18px rgba(12,14,16,0.18)}
+    .navbar-brand{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:1px;color:var(--accent)!important}
+    .nav-link{color:rgba(255,255,255,0.92) !important}
+    .nav-item .btn-ghost{border-radius:999px;border:1px solid rgba(255,255,255,0.12);padding:6px 12px;color:#fff;background:transparent}
+
+    /* Hero */
+    .hero{
+      position:relative;
+      display:flex;
+      align-items:center;
+      min-height:520px;
+      color:#fff;
+      overflow:hidden;
+      padding:48px 0;
+    }
+    .hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1600180758890-5b74b8c2f6d4?q=80&w=1800&auto=format&fit=crop');background-size:cover;background-position:center;filter:contrast(0.95) saturate(1.05);transform:scale(1.03);will-change:transform;z-index:0}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,10,10,0.45), rgba(10,10,10,0.25));z-index:1}
+    .hero-content{position:relative;z-index:2;padding:30px 15px;max-width:var(--container-max);margin:0 auto}
+    .hero h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(32px, 4.4vw, 64px);line-height:1.02;margin-bottom:8px}
+    .hero p.lead{font-size:1.125rem;color:rgba(255,255,255,0.95);max-width:900px;margin:0 auto 18px}
+    .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+    .btn-primary-grad{background:linear-gradient(90deg,#b88649,var(--accent));border:none;color:#fff;padding:12px 24px;border-radius:999px;box-shadow:0 12px 30px rgba(203,156,91,0.14);font-weight:700}
+    .btn-outline-ghost{border-radius:999px;padding:10px 18px;border:1px solid rgba(255,255,255,0.14);color:#fff;background:transparent}
+
+    /* Section titles */
+    .section{padding:64px 0}
+    .section .container{max-width:var(--container-max)}
+    .section-title{font-family:'Playfair Display',serif;font-weight:700;margin-bottom:8px}
+    .muted{color:var(--muted)}
+
+    /* Feature grid */
+    .features .card{border-radius:12px;border:none;background:rgba(255,255,255,0.98);box-shadow:0 12px 30px rgba(12,14,16,0.04);padding:22px;text-align:center}
+    .features .icon{font-size:28px;color:var(--accent);margin-bottom:10px}
+
+    /* Product catalog */
+    .catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+    .product-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(16,24,32,0.04);transition:transform .28s,box-shadow .28s}
+    .product-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(15,17,20,0.06)}
+    .product-card img{width:100%;height:260px;object-fit:cover;display:block}
+    .product-body{padding:14px;text-align:center}
+    .product-title{font-family:'Playfair Display',serif;font-weight:600}
+    .product-price{color:var(--accent);font-weight:700;margin-top:6px}
+
+    /* Gallery (masonry-like) */
+    .masonry{column-count:3;column-gap:18px}
+    @media(max-width:1100px){.masonry{column-count:2}}
+    @media(max-width:700px){.masonry{column-count:1}}
+    .card-wrap{display:inline-block;width:100%;margin:0 0 18px}
+
+    /* testimonial */
+    .testi-card{background:#fff;border-radius:12px;padding:18px;border:1px solid rgba(16,24,32,0.04);box-shadow:0 10px 30px rgba(15,17,20,0.03)}
+
+    /* FAQ */
+    .accordion-button:not(.collapsed){box-shadow:none;border:none}
+
+    /* Contact form */
+    .form-card{background:#fff;padding:20px;border-radius:12px;border:1px solid rgba(16,24,32,0.04)}
+
+    /* Footer */
+    footer{background:var(--dark);color:#fff;padding:36px 0;margin-top:30px}
+    footer a{color:var(--accent);text-decoration:none}
+
+    /* Floating WA */
+    .wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,#06c263,#25D366);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 48px rgba(6,194,99,0.16)}
+    .wa-float svg{width:30px;height:30px}
+
+    /* small screens adjustments */
+    @media(max-width:576px){ .hero{min-height:420px} .product-card img{height:200px} .hero h1{font-size:28px} }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="small">Packing rapi • Garansi kepuasan • Pengiriman cepat</div>
+      <div><a href="https://wa.me/62882009257589" target="_blank" rel="noopener">Hubungi: +62 882-0092-57589</a></div>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header role="banner">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#">Dirac Parfum</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="#produk">Produk</a></li>
+            <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cara-pesan">Cara Pesan</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+            <li class="nav-item d-none d-lg-block ms-3"><a class="btn nav-link btn-ghost" href="https://wa.me/62882009257589" target="_blank">Hubungi via WA</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" role="main">
+
+    <!-- HERO -->
+    <section id="beranda" class="hero" aria-label="Beranda">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content text-center">
+        <h1>Dirac Parfum</h1>
+        <p class="lead">Wewangian premium — curated collection yang meningkatkan kesan. Pilihan original & inspired, dikurasi khusus untuk Anda.</p>
+        <div class="hero-cta mt-3">
+          <a class="btn btn-primary-grad" href="#produk">Lihat Produk Unggulan</a>
+          <a class="btn btn-outline-ghost" href="#galeri">Jelajahi Galeri</a>
+        </div>
+        <div class="mt-4 muted">Nomor penjualan & support: <a href="https://wa.me/62882009257589" class="text-white text-decoration-underline">+62 882-0092-57589</a></div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section features" aria-label="Keunggulan">
+      <div class="container text-center">
+        <h2 class="section-title">Kenapa Memilih Dirac</h2>
+        <p class="muted mb-4">Standar kualitas, layanan profesional, dan dukungan reseller — semua dalam satu layanan.</p>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card p-3 text-center">
+              <div class="icon mb-2">🌿</div>
+              <h5 class="mb-1">Kualitas Terjamin</h5>
+              <p class="muted small">Hanya produk dengan aroma dan daya tahan yang baik masuk kurasi kami.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-3 text-center">
+              <div class="icon mb-2">🚚</div>
+              <h5 class="mb-1">Pengiriman Aman</h5>
+              <p class="muted small">Packing rapi & pilihan ekspedisi terpercaya untuk kiriman cepat.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-3 text-center">
+              <div class="icon mb-2">🤝</div>
+              <h5 class="mb-1">Program Reseller</h5>
+              <p class="muted small">Harga grosir & dukungan pemasaran untuk partner reseller.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produk Unggulan (catalog) -->
+    <section id="produk" class="section" aria-label="Produk Unggulan">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="section-title">Produk Unggulan</h2>
+            <p class="muted small mb-0">Kumpulan pilihan terbaik kami — klik untuk info dan pemesanan.</p>
+          </div>
+          <div class="text-end">
+            <a class="muted small me-3" href="#galeri">Lihat Galeri</a>
+            <a class="btn btn-sm btn-primary-grad" href="https://wa.me/62882009257589" target="_blank">Pesan Sekarang</a>
+          </div>
+        </div>
+
+        <div id="catalog" class="catalog-grid" role="list"></div>
+
+        <div class="text-center mt-4 muted small">Harga dapat berubah — hubungi WA untuk konfirmasi stok & promo.</div>
+      </div>
+    </section>
+
+    <!-- Gallery (masonry) -->
+    <section id="galeri" class="section bg-light" aria-label="Galeri Produk">
+      <div class="container">
+        <h2 class="section-title text-center">Galeri & Katalog Lengkap</h2>
+        <p class="muted text-center mb-4">Gunakan pencarian atau filter untuk menemukan aroma favoritmu.</p>
+
+        <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+          <input id="searchInput" class="form-control form-control-sm" style="max-width:420px" placeholder="Cari (misal: citrus, woody, floral)" />
+          <select id="categorySelect" class="form-select form-select-sm" style="max-width:180px">
+            <option value="all">Semua Kategori</option>
+            <option value="daily">Daily</option>
+            <option value="evening">Evening</option>
+            <option value="premium">Premium</option>
+          </select>
+          <select id="sortSelect" class="form-select form-select-sm" style="max-width:180px">
+            <option value="default">Urutkan: Rekomendasi</option>
+            <option value="price-asc">Harga: Terendah</option>
+            <option value="price-desc">Harga: Tertinggi</option>
+          </select>
+          <button id="resetBtn" class="btn btn-outline-secondary btn-sm">Reset</button>
+        </div>
+
+        <div id="galleryGrid" class="masonry" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Cara Pesan -->
+    <section id="cara-pesan" class="section" aria-label="Cara pesan">
+      <div class="container">
+        <h2 class="section-title text-center">Cara Pesan Mudah</h2>
+        <div class="row g-3 mt-3">
+          <div class="col-md-4">
+            <div class="product-card p-3 text-center">
+              <h5 class="mb-1">Pilih Produk</h5>
+              <p class="muted small">Telusuri katalog atau gunakan fitur pencarian.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="product-card p-3 text-center">
+              <h5 class="mb-1">Kirim Detail</h5>
+              <p class="muted small">Gunakan tombol "Pesan" atau form cepat untuk mengirim ke WA.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="product-card p-3 text-center">
+              <h5 class="mb-1">Konfirmasi & Kirim</h5>
+              <p class="muted small">Setelah konfirmasi pembayaran, paket dikirim dengan nomor resi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Testimonial -->
+    <section id="faq" class="section bg-light">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h2 class="section-title">Pertanyaan Umum</h2>
+            <div class="accordion" id="faqAcc">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">Apakah produk original?</button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                  <div class="accordion-body muted">Kami menjual parfum original dan inspired (alternatif parfum). Produk tertulis jelas di deskripsi. Bila ragu, tanyakan via WA.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">Bagaimana garansi?</button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                  <div class="accordion-body muted">Kami menjamin pengiriman barang sesuai pesanan. Jika rusak saat pengiriman, lakukan klaim dengan foto kemasan dan produk.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">Apakah ada layanan grosir?</button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                  <div class="accordion-body muted">Ada. Hubungi WA untuk diskusi harga grosir, minimal order, dan dukungan pemasaran.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="section-title">Testimonial Pelanggan</h2>
+            <div id="carouselTesti" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <div class="testi-card">
+                    <strong>Aisyah</strong>
+                    <p class="muted mb-0">"Wangi tahan lama, packing rapi, pengiriman cepat. Recomended!"</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="testi-card">
+                    <strong>Budi</strong>
+                    <p class="muted mb-0">"Harga bersaing, cocok buat reseller. Support cepat."</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="testi-card">
+                    <strong>Rina</strong>
+                    <p class="muted mb-0">"Pilihan parfum lengkap. Cocok untuk kado."</p>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carouselTesti" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carouselTesti" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog / Tips -->
+    <section id="blog" class="section">
+      <div class="container">
+        <h2 class="section-title text-center">Blog & Tips Singkat</h2>
+        <div class="row g-3 mt-3">
+          <div class="col-md-4">
+            <article class="product-card p-0">
+              <img src="https://images.unsplash.com/photo-1512427691650-81f2c3c6b5d7?q=80&w=1200&auto=format&fit=crop" alt="blog">
+              <div class="product-body text-start">
+                <h5 class="product-title">Memilih Parfum Sesuai Kepribadian</h5>
+                <p class="muted small">Tips singkat menentukan aroma yang cocok untukmu.</p>
+                <a href="#" class="small">Baca selengkapnya →</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="product-card p-0">
+              <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=1200&auto=format&fit=crop" alt="blog">
+              <div class="product-body text-start">
+                <h5 class="product-title">Cara Menyimpan Parfum Agar Awet</h5>
+                <p class="muted small">Suhu dan tips penyimpanan parfum agar kualitas terjaga.</p>
+                <a href="#" class="small">Baca selengkapnya →</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="product-card p-0">
+              <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?q=80&w=1200&auto=format&fit=crop" alt="blog">
+              <div class="product-body text-start">
+                <h5 class="product-title">Parfum Original vs Inspired: Penjelasan</h5>
+                <p class="muted small">Perbedaan utama yang perlu diketahui pembeli.</p>
+                <a href="#" class="small">Baca selengkapnya →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Form (WA message) -->
+    <section id="order" class="section bg-light">
+      <div class="container">
+        <h2 class="section-title text-center">Form Pemesanan Cepat</h2>
+        <div class="row justify-content-center mt-3">
+          <div class="col-lg-8">
+            <div class="form-card">
+              <form id="orderForm" onsubmit="prepareWA(event)">
+                <div class="row g-2">
+                  <div class="col-md-6"><label class="form-label">Nama</label><input id="custName" class="form-control" required></div>
+                  <div class="col-md-6"><label class="form-label">No. WhatsApp</label><input id="custPhone" class="form-control" placeholder="Contoh: 0822009275789" required></div>
+                  <div class="col-md-6"><label class="form-label">Produk</label><input id="custProduct" class="form-control" placeholder="Nama produk yang ingin dipesan" required></div>
+                  <div class="col-md-3"><label class="form-label">Jumlah</label><input id="custQty" type="number" min="1" class="form-control" value="1" required></div>
+                  <div class="col-md-3"><label class="form-label">Kota</label><input id="custCity" class="form-control" placeholder="Kota tujuan" required></div>
+                  <div class="col-12"><label class="form-label">Catatan (opsional)</label><textarea id="custNote" class="form-control" rows="2"></textarea></div>
+                  <div class="col-12 text-end mt-2"><button class="btn btn-primary-grad" type="submit">Kirim ke WhatsApp</button></div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Policies -->
+    <section id="kontak" class="section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h2 class="section-title">Kontak & Kerjasama</h2>
+            <p class="muted">Untuk pemesanan, kerjasama reseller, atau pertanyaan produk, hubungi:</p>
+            <p class="h5"><a href="https://wa.me/62882009257589" target="_blank">+62 882-0092-57589</a></p>
+            <p class="muted small">Instagram: <a href="https://instagram.com/diracparfum" target="_blank">@diracparfum</a></p>
+            <p class="muted small">Email: <a href="mailto:diracparfum@example.com">diracparfum@example.com</a></p>
+          </div>
+          <div class="col-md-6">
+            <h2 class="section-title">Kebijakan Singkat</h2>
+            <ul class="muted small">
+              <li>Pengiriman: 1–5 hari kerja (tergantung lokasi).</li>
+              <li>Pengembalian: klaim diterima jika produk rusak saat diterima (sertakan foto).</li>
+              <li>Privasi: data pelanggan hanya digunakan untuk pemesanan & pengiriman.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h5>Dirac Parfum</h5>
+          <p class="small muted mb-0">Reseller parfum premium • Hak cipta © 2025 Dirac Parfum</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a class="me-3" href="#beranda">Beranda</a>
+          <a class="me-3" href="#produk">Produk</a>
+          <a class="me-3" href="#galeri">Galeri</a>
+          <a href="https://wa.me/62882009257589">Hubungi WA</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="https://wa.me/62882009257589" target="_blank" aria-label="Chat via WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12 0C5.37 0 .07 5.3.07 11.93c0 2.1.55 4.15 1.6 5.95L0 24l6.39-1.67A11.88 11.88 0 0 0 12 23.85c6.63 0 11.93-5.3 11.93-11.92 0-3.19-1.24-6.18-3.41-8.45z" fill="#25D366"/>
+      <path d="M17.02 14.41c-.29-.15-1.71-.84-1.98-.94-.27-.1-.47-.15-.67.15-.2.29-.77.94-.95 1.13-.18.2-.37.22-.68.07-.31-.15-1.32-.49-2.51-1.55-.93-.83-1.56-1.85-1.74-2.16-.18-.31-.02-.48.14-.63.14-.14.31-.37.47-.55.16-.18.21-.3.31-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51l-.58-.01c-.2 0-.52.07-.8.37-.28.3-1.08 1.05-1.08 2.57 0 1.52 1.11 2.99 1.27 3.2.16.2 2.2 3.37 5.33 4.73 3.13 1.36 3.13.91 3.69.85.57-.06 1.84-.75 2.1-1.48.27-.73.27-1.36.19-1.48-.07-.12-.28-.19-.57-.34z" fill="#fff"/>
+    </svg>
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Produk (lebih lengkap)
+    const products = [
+      {id:1,title:'Parfum Elegant',desc:'Aroma woody & amber, pilihan untuk malam hari. Botol 50ml, kemasan premium.',price:120000,img:'https://images.unsplash.com/photo-1600180758890-5b74b8c2f6d4?q=80&w=1200&auto=format&fit=crop',tag:'evening'},
+      {id:2,title:'Parfum Fresh',desc:'Citrus & floral, segar untuk aktivitas sehari-hari. Botol 50ml.',price:95000,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop',tag:'daily'},
+      {id:3,title:'Parfum Signature',desc:'Unisex composition, paduan modern & klasik. Botol 50ml.',price:150000,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop',tag:'premium'},
+      {id:4,title:'Parfum Floral',desc:'Aroma floral manis, ideal sebagai hadiah. Botol 50ml.',price:110000,img:'https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?q=80&w=1200&auto=format&fit=crop',tag:'daily'},
+      {id:5,title:'Parfum Woody',desc:'Kayu hangat & rempah, karakter maskulin. Botol 50ml.',price:130000,img:'https://images.unsplash.com/photo-1512499617640-c2f99912d2a7?q=80&w=1200&auto=format&fit=crop',tag:'evening'},
+      {id:6,title:'Parfum Citrus',desc:'Jeruk & hijau, ceria dan energik. Botol 50ml.',price:90000,img:'https://images.unsplash.com/photo-1503342217505-b0a15d1d5dfe?q=80&w=1200&auto=format&fit=crop',tag:'daily'},
+      {id:7,title:'Parfum Oud Luxe',desc:'Notasi oud & rempah, eksklusif dan tahan lama.',price:220000,img:'https://images.unsplash.com/photo-1519741491629-3a3f5c2cc7d8?q=80&w=1200&auto=format&fit=crop',tag:'premium'},
+      {id:8,title:'Parfum Velvet',desc:'Manis & lembut, cocok untuk momen romantis.',price:125000,img:'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=1200&auto=format&fit=crop',tag:'daily'},
+      {id:9,title:'Parfum Marine',desc:'Aroma laut & segar, untuk kesan bersih & modern.',price:98000,img:'https://images.unsplash.com/photo-1504246230666-270a2b6f3d62?q=80&w=1200&auto=format&fit=crop',tag:'daily'},
+      {id:10,title:'Parfum Noir',desc:'Aroma sensual dan misterius, untuk acara malam istimewa.',price:175000,img:'https://images.unsplash.com/photo-1524646439777-776f9f8f9a1b?q=80&w=1200&auto=format&fit=crop',tag:'evening'},
+      {id:11,title:'Parfum Floral Premium',desc:'Komposisi floral intens, kemasan mewah.',price:195000,img:'https://images.unsplash.com/photo-1523986371872-9d3ba2e2d27f?q=80&w=1200&auto=format&fit=crop',tag:'premium'},
+      {id:12,title:'Parfum Fresh Mini',desc:'Varian travel size 15ml, praktis dibawa.',price:45000,img:'https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop',tag:'daily'}
+    ];
+
+    // Helper: format harga
+    function formatRupiah(num){
+      return 'Rp' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    // Render katalog produk
+    const catalog = document.getElementById('catalog');
+    function renderCatalog(list){
+      catalog.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" loading="lazy">
+          <div class="product-body">
+            <div class="product-title">${p.title}</div>
+            <div class="product-price">${formatRupiah(p.price)}</div>
+            <p class="muted small">${p.desc}</p>
+            <div class="d-flex justify-content-center gap-2 mt-2">
+              <button class="btn btn-sm btn-outline-secondary" onclick="viewProduct(${p.id})">Lihat</button>
+              <a class="btn btn-sm btn-primary-grad" href="https://wa.me/62882009257589?text=${encodeURIComponent('Halo Dirac Parfum, saya ingin memesan '+p.title)}" target="_blank">Pesan via WA</a>
+            </div>
+          </div>`;
+        catalog.appendChild(card);
+      });
+    }
+    renderCatalog(products.slice(0,8)); // tampilkan 8 produk unggulan
+
+    // Render gallery masonry
+    const galleryGrid = document.getElementById('galleryGrid');
+    function renderGallery(list){
+      galleryGrid.innerHTML='';
+      if(list.length===0){ galleryGrid.innerHTML='<div class="text-center muted">Produk tidak ditemukan.</div>'; return; }
+      list.forEach(p=>{
+        const wrap = document.createElement('div'); wrap.className='card-wrap';
+        wrap.innerHTML = `
+          <div class="product-card">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" data-id="${p.id}" style="cursor:pointer">
+            <div class="product-body">
+              <div class="product-title">${p.title}</div>
+              <div class="product-price">${formatRupiah(p.price)}</div>
+              <p class="muted small">${p.desc}</p>
+              <div class="d-flex justify-content-center gap-2 mt-2">
+                <button class="btn btn-sm btn-outline-secondary view-btn" data-id="${p.id}">Lihat</button>
+                <a class="btn btn-sm btn-primary-grad" href="https://wa.me/62882009257589?text=${encodeURIComponent('Halo Dirac Parfum, saya ingin memesan '+p.title)}" target="_blank">Pesan</a>
+              </div>
+            </div>
+          </div>`;
+        galleryGrid.appendChild(wrap);
+      });
+      // listeners
+      document.querySelectorAll('.view-btn').forEach(btn=>btn.addEventListener('click',e=>openModal(Number(e.currentTarget.dataset.id))));
+      document.querySelectorAll('#galleryGrid img').forEach(img=>img.addEventListener('click',e=>openModal(Number(e.currentTarget.dataset.id))));
+    }
+    renderGallery(products);
+
+    // Filters / Search
+    const searchInput = document.getElementById('searchInput');
+    const categorySelect = document.getElementById('categorySelect');
+    const sortSelect = document.getElementById('sortSelect');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function applyFilters(){
+      let list = products.slice();
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categorySelect.value;
+      if(q){ list = list.filter(p => (p.title+' '+p.desc+' '+p.tag).toLowerCase().includes(q)); }
+      if(cat && cat!=='all'){ list = list.filter(p => p.tag===cat); }
+      if(sortSelect.value==='price-asc'){ list.sort((a,b)=>a.price-b.price); }
+      else if(sortSelect.value==='price-desc'){ list.sort((a,b)=>b.price-a.price); }
+      renderGallery(list);
+    }
+    searchInput.addEventListener('input',applyFilters);
+    categorySelect.addEventListener('change',applyFilters);
+    sortSelect.addEventListener('change',applyFilters);
+    resetBtn.addEventListener('click',()=>{ searchInput.value=''; categorySelect.value='all'; sortSelect.value='default'; renderGallery(products); });
+
+    // Product modal view (simple)
+    function openModal(id){
+      const p = products.find(x=>x.id===id); if(!p) return;
+      // custom modal: simple window.open for demo, or Bootstrap modal could be used.
+      const details = `*${p.title}*%0A${p.desc}%0AHarga: ${formatRupiah(p.price)}%0A%0AIngin pesan? Kirim pesan ini ke WA.`;
+      window.open('https://wa.me/62882009257589?text='+encodeURIComponent(details),'_blank');
+    }
+    function viewProduct(id){ openModal(id); }
+
+    // Order form -> open WA with message
+    function prepareWA(e){
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const product = document.getElementById('custProduct').value.trim();
+      const qty = document.getElementById('custQty').value.trim();
+      const city = document.getElementById('custCity').value.trim();
+      const note = document.getElementById('custNote').value.trim();
+      if(!name||!phone||!product||!qty||!city){ alert('Lengkapi field yang wajib.'); return; }
+      const msg = `Halo Dirac Parfum,%0ASaya ingin memesan:%0A- Nama: ${name}%0A- No WA: ${phone}%0A- Produk: ${product}%0A- Jumlah: ${qty}%0A- Kota: ${city}%0A- Catatan: ${note}%0A%0AMohon info total & metode pembayaran.`;
+      window.open('https://wa.me/62882009257589?text='+encodeURIComponent(msg),'_blank');
+    }
+
+    // subtle parallax
+    const heroBg = document.querySelector('.hero-bg');
+    document.addEventListener('mousemove',(e)=>{ const x=(e.clientX/window.innerWidth-0.5)*8; const y=(e.clientY/window.innerHeight-0.5)*6; if(heroBg) heroBg.style.transform=`translate(${x}px, ${y}px) scale(1.03)`; });
+
+    // Accessibility: focus outlines when navigating via keyboard
+    document.body.addEventListener('keyup', (e)=>{ if(e.key==='Tab') document.documentElement.style.scrollBehavior='smooth'; });
+  </script>
+</body>
+</html>
